@@ -41,7 +41,7 @@
         </button>
 
         <!-- User Profile Quick Link -->
-        <a href="${pageContext.request.contextPath}/profile" class="icon-btn" title="Account Settings" style="background: var(--gradient-sunrise); color:#fff; font-weight:700;">
+        <a href="${pageContext.request.contextPath}/profile" class="icon-btn" title="Account Settings" style="background: var(--solar-amber); color:#fff; font-weight:700; border-color: transparent;">
             <c:out value="${sessionScope.currentUser != null ? sessionScope.currentUser.name.substring(0,1).toUpperCase() : 'U'}"/>
         </a>
     </div>

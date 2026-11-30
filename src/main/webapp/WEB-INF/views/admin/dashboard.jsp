@@ -72,6 +72,62 @@
                 </div>
             </div>
 
+            <!-- Operations Governance Quick Ribbon -->
+            <div class="grid-2" style="margin-bottom: 1.5rem;">
+                <div class="card" style="border-left: 4px solid var(--solar-rose);">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--solar-rose)" stroke-width="2">
+                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                            </svg>
+                            <span>Hardware Maintenance Center</span>
+                        </div>
+                        <a href="${pageContext.request.contextPath}/admin/maintenance" class="btn btn-secondary btn-sm">
+                            Manage Tickets &rarr;
+                        </a>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.85rem; background:var(--bg-surface-subtle); border-radius:var(--radius-md);">
+                        <div>
+                            <div style="font-size:0.8rem; color:var(--text-muted);">Open Diagnostic Work Orders</div>
+                            <div style="font-size:1.15rem; font-weight:700; color:var(--text-main); margin-top:2px;">
+                                <c:out value="${openTickets}"/> Pending Action
+                            </div>
+                        </div>
+                        <span class="chip-status-open" style="padding:0.25rem 0.65rem; font-size:0.75rem;">
+                            <c:out value="${openTickets}"/> Unresolved
+                        </span>
+                    </div>
+                </div>
+
+                <div class="card" style="border-left: 4px solid var(--solar-sky);">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--solar-sky)" stroke-width="2">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                            </svg>
+                            <span>Time-of-Use Tariff Policy</span>
+                        </div>
+                        <a href="${pageContext.request.contextPath}/admin/tariffs" class="btn btn-secondary btn-sm">
+                            Configure Tariffs &rarr;
+                        </a>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0.85rem; background:var(--bg-surface-subtle); border-radius:var(--radius-md);">
+                        <div>
+                            <div style="font-size:0.8rem; color:var(--text-muted);">Active Schedule (<c:out value="${activeTariff.startTime}"/> - <c:out value="${activeTariff.endTime}"/>)</div>
+                            <div style="font-size:1.15rem; font-weight:700; color:var(--text-main); margin-top:2px;">
+                                <c:out value="${activeTariff.name}"/>
+                            </div>
+                        </div>
+                        <div style="text-align:right;">
+                            <span class="status-chip ${activeTariff.category.cssClass}"><c:out value="${activeTariff.category.displayName}"/></span>
+                            <div style="font-size:0.9rem; font-weight:700; color:var(--solar-amber); margin-top:2px;">
+                                $<c:out value="${activeTariff.ratePerKwh}"/>/kWh
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Charts Section: Overall Grid Generation vs Consumption Load -->
             <div class="grid-2-1">
                 <div class="card">

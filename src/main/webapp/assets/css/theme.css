@@ -1,7 +1,7 @@
 /**
- * Solar Energy Monitoring System - Theme Tokens & CSS Variables
- * Light theme default with refined modern dark theme toggle.
- * Palette: Crisp solar amber, radiant coral, horizon sky blue, and serene slate.
+ * HELIOS Solar Energy Monitoring System - Minimal Design Tokens & CSS Variables
+ * Palette: Warm off-white canvas, deep charcoal text, vivid solar amber & soft gold accents,
+ * with muted sage & teal supporting tones. Light theme default with refined dark mode.
  */
 
 :root {
@@ -9,94 +9,134 @@
   color-scheme: light;
 
   /* Typography */
-  --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Primary Solar Brand Accents (Sunrise to Dusk) */
-  --solar-amber: #f59e0b;
-  --solar-amber-light: #fef3c7;
-  --solar-coral: #fb7185;
-  --solar-coral-light: #ffe4e6;
-  --solar-sky: #0284c7;
-  --solar-sky-light: #e0f2fe;
-  --solar-emerald: #10b981;
-  --solar-emerald-light: #d1fae5;
-  --solar-rose: #f43f5e;
-  --solar-rose-light: #ffe4e6;
+  /* Distinctive Solar-Inspired Accents */
+  --solar-amber: #d97706;          /* Vivid solar amber */
+  --solar-amber-hover: #b45309;    /* Deepened solar gold */
+  --solar-amber-light: #fef3c7;    /* Subtle warm gold tint */
+  --solar-amber-border: #fde68a;
 
-  /* Sunrise Horizon Gradient */
-  --gradient-sunrise: linear-gradient(135deg, #f59e0b 0%, #fb7185 50%, #0284c7 100%);
-  --gradient-sun-glow: radial-gradient(circle at 50% 20%, rgba(245, 158, 11, 0.18) 0%, rgba(251, 113, 133, 0.08) 45%, transparent 70%);
-  --gradient-card: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(250, 250, 252, 0.9) 100%);
+  --solar-sage: #3b7a6d;           /* Muted sage */
+  --solar-sage-light: #e6f4f1;
+  --solar-sage-border: #b8e2d8;
 
-  /* Light Theme Surfaces & Text */
-  --bg-app: #f8fafc;
-  --bg-surface: #ffffff;
+  --solar-teal: #2d6a5e;           /* Deep teal */
+  --solar-teal-light: #e0f2ef;
+
+  /* Accessible Semantic Status Colors */
+  --solar-emerald: #166534;        /* Dark accessible green */
+  --solar-emerald-accent: #22c55e;
+  --solar-emerald-light: #ecfdf5;
+  --solar-emerald-border: #a7f3d0;
+
+  --solar-sky: #0369a1;            /* Deep accessible cyan-blue */
+  --solar-sky-light: #f0f9ff;
+  --solar-sky-border: #bae6fd;
+
+  --solar-coral: #b45309;          /* Warm ochre */
+  --solar-coral-light: #fffbeb;
+
+  --solar-rose: #be123c;           /* Accessible crimson red */
+  --solar-rose-light: #fff1f2;
+  --solar-rose-border: #fecdd3;
+
+  /* Restrained, Minimal Backgrounds & Surfaces */
+  --bg-app: #f9f8f5;               /* Warm architectural off-white */
+  --bg-surface: #ffffff;           /* Pure white card surface */
   --bg-surface-elevated: #ffffff;
-  --bg-surface-subtle: #f1f5f9;
-  --border-subtle: #e2e8f0;
-  --border-hover: #cbd5e1;
-  --text-main: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #94a3b8;
+  --bg-surface-subtle: #f4f2ec;     /* Warm off-white subtle tint */
+  --border-subtle: #e6e3da;        /* Clean minimal 1px border */
+  --border-hover: #d2cdbe;         /* Interactive border hover */
+
+  /* Deep Charcoal Typography Hierarchy */
+  --text-main: #181a1e;            /* Deep charcoal */
+  --text-secondary: #494f5c;       /* Balanced slate-charcoal */
+  --text-muted: #767d8d;           /* Legible secondary muted */
   --text-on-accent: #ffffff;
 
   /* Sidebar & Header */
-  --sidebar-bg: #ffffff;
-  --sidebar-border: #e2e8f0;
-  --header-bg: rgba(255, 255, 255, 0.85);
+  --sidebar-bg: #f5f3ec;
+  --sidebar-border: #e6e3da;
+  --header-bg: rgba(249, 248, 245, 0.92);
 
-  /* Shadows */
-  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
-  --shadow-lg: 0 12px 32px -4px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
-  --shadow-glow: 0 0 24px rgba(245, 158, 11, 0.25);
+  /* Subtle Minimalist Shadows (Modest & Restrained) */
+  --shadow-xs: 0 1px 2px rgba(24, 26, 30, 0.04);
+  --shadow-sm: 0 1px 3px rgba(24, 26, 30, 0.05), 0 1px 2px rgba(24, 26, 30, 0.03);
+  --shadow-md: 0 4px 12px -2px rgba(24, 26, 30, 0.06), 0 2px 4px -1px rgba(24, 26, 30, 0.03);
+  --shadow-lg: 0 12px 24px -4px rgba(24, 26, 30, 0.08), 0 4px 8px -2px rgba(24, 26, 30, 0.03);
+  --shadow-glow: 0 0 0 3px rgba(217, 119, 6, 0.2);
 
-  /* Geometry */
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
+  /* Clean Modest Radii (Avoids excessive pill-shapes) */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
   --radius-pill: 9999px;
 
-  /* Transitions */
-  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-smooth: 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  /* Performance Transitions */
+  --transition-fast: 140ms ease-out;
+  --transition-smooth: 220ms ease;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* Dark Theme Surfaces & Text */
-  --bg-app: #090d16;
-  --bg-surface: #111726;
-  --bg-surface-elevated: #161e31;
-  --bg-surface-subtle: #1c263c;
-  --border-subtle: #232f48;
-  --border-hover: #334466;
-  --text-main: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #64748b;
-  --text-on-accent: #0f172a;
+  /* Dark Theme Surfaces & Charcoal Backdrops */
+  --bg-app: #111317;               /* Deep charcoal canvas */
+  --bg-surface: #181b21;           /* Elevated surface */
+  --bg-surface-elevated: #1f232b;
+  --bg-surface-subtle: #242832;     /* Subtle container tint */
+  --border-subtle: #2b303c;        /* Minimalist charcoal border */
+  --border-hover: #3b4252;
 
-  /* Dark Accent Adjustments */
-  --solar-amber-light: rgba(245, 158, 11, 0.15);
-  --solar-coral-light: rgba(251, 113, 133, 0.15);
-  --solar-sky-light: rgba(2, 132, 199, 0.15);
-  --solar-emerald-light: rgba(16, 185, 129, 0.15);
-  --solar-rose-light: rgba(244, 63, 94, 0.15);
+  /* High-Contrast Dark Typography */
+  --text-main: #f4f4f6;            /* Crisp off-white */
+  --text-secondary: #c3c7d1;       /* Readable light slate */
+  --text-muted: #848b9b;
+  --text-on-accent: #0f1115;
+
+  /* Dark Theme Accent Adjustments */
+  --solar-amber: #f59e0b;          /* Luminous warm amber */
+  --solar-amber-hover: #d97706;
+  --solar-amber-light: rgba(245, 158, 11, 0.14);
+  --solar-amber-border: rgba(245, 158, 11, 0.3);
+
+  --solar-sage: #5eead4;           /* Soft sage-teal */
+  --solar-sage-light: rgba(94, 234, 212, 0.12);
+  --solar-sage-border: rgba(94, 234, 212, 0.25);
+
+  --solar-teal: #2dd4bf;
+  --solar-teal-light: rgba(45, 212, 191, 0.12);
+
+  --solar-emerald: #4ade80;
+  --solar-emerald-light: rgba(74, 222, 128, 0.12);
+  --solar-emerald-border: rgba(74, 222, 128, 0.25);
+
+  --solar-sky: #38bdf8;
+  --solar-sky-light: rgba(56, 189, 248, 0.12);
+  --solar-sky-border: rgba(56, 189, 248, 0.25);
+
+  --solar-coral: #fbbf24;
+  --solar-coral-light: rgba(251, 191, 36, 0.12);
+
+  --solar-rose: #f43f5e;
+  --solar-rose-light: rgba(244, 63, 94, 0.14);
+  --solar-rose-border: rgba(244, 63, 94, 0.3);
 
   /* Sidebar & Header */
-  --sidebar-bg: #0d121f;
-  --sidebar-border: #1e293b;
-  --header-bg: rgba(13, 18, 31, 0.82);
-
-  /* Card Gradient */
-  --gradient-card: linear-gradient(180deg, rgba(22, 30, 49, 0.95) 0%, rgba(17, 23, 38, 0.95) 100%);
-  --gradient-sun-glow: radial-gradient(circle at 50% 20%, rgba(245, 158, 11, 0.12) 0%, rgba(2, 132, 199, 0.06) 50%, transparent 75%);
+  --sidebar-bg: #14171d;
+  --sidebar-border: #262a34;
+  --header-bg: rgba(17, 19, 23, 0.92);
 
   /* Shadows */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 20px -2px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 12px 32px -4px rgba(0, 0, 0, 0.6);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.7);
+  --shadow-glow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+}
   --shadow-glow: 0 0 28px rgba(245, 158, 11, 0.35);
 }

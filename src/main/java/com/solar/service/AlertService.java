@@ -58,6 +58,10 @@ public class AlertService {
         alertDao.markAsRead(alertId, userId);
     }
 
+    public List<Alert> getDeviceAlerts(Long deviceId) {
+        return alertDao.findByDeviceId(deviceId);
+    }
+
     public void markAllAsRead(Long userId) {
         alertDao.markAllAsRead(userId);
     }

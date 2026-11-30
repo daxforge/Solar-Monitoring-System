@@ -49,8 +49,8 @@
                         <svg class="gauge-svg" viewBox="0 0 160 160">
                             <defs>
                                 <linearGradient id="batteryStorageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#10b981" />
-                                    <stop offset="100%" stop-color="#0ea5e9" />
+                                    <stop offset="0%" stop-color="#2d6a5e" />
+                                    <stop offset="100%" stop-color="#3b7a6d" />
                                 </linearGradient>
                             </defs>
                             <circle class="gauge-bg-circle" cx="80" cy="80" r="65"></circle>

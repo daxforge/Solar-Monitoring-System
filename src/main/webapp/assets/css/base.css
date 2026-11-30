@@ -1,9 +1,9 @@
 /**
- * Solar Energy Monitoring System - Base Styles & Typography
- * Inspired by Google Antigravity design: spacious, confident, clean, and futuristic.
+ * HELIOS Solar Energy Monitoring System - Base Styles & Modern Minimal Typography
+ * Palette: Warm off-white backgrounds, deep charcoal typography, vivid solar amber & sage accents.
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -22,119 +22,133 @@ body {
   font-family: var(--font-body);
   background-color: var(--bg-app);
   color: var(--text-main);
-  line-height: 1.6;
+  line-height: 1.55;
   min-height: 100vh;
   transition: background-color var(--transition-smooth), color var(--transition-smooth);
 }
 
-/* Headings */
+/* Headings with Modern Geometric Hierarchy */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   color: var(--text-main);
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   line-height: 1.25;
 }
 
-h1 { font-size: 2.25rem; }
-h2 { font-size: 1.75rem; }
-h3 { font-size: 1.35rem; }
-h4 { font-size: 1.15rem; }
-h5 { font-size: 1.0rem; }
+h1 { font-size: 1.85rem; font-weight: 800; }
+h2 { font-size: 1.45rem; font-weight: 700; }
+h3 { font-size: 1.18rem; font-weight: 600; }
+h4 { font-size: 1.05rem; font-weight: 600; }
+h5 { font-size: 0.95rem; font-weight: 600; }
 
 p {
   color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
 }
 
 a {
-  color: var(--solar-sky);
+  color: var(--solar-amber);
   text-decoration: none;
   transition: color var(--transition-fast);
 }
 
 a:hover {
-  color: var(--solar-amber);
+  color: var(--solar-amber-hover);
 }
 
-/* Form Controls */
+:focus-visible {
+  outline: 2px solid var(--solar-amber);
+  outline-offset: 2px;
+}
+
+/* Minimal Form Controls */
 input, select, textarea {
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   color: var(--text-main);
-  background-color: var(--bg-surface-subtle);
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 0.65rem 1rem;
+  padding: 0.55rem 0.85rem;
   width: 100%;
   outline: none;
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
 }
 
+input:hover, select:hover, textarea:hover {
+  border-color: var(--border-hover);
+}
+
 input:focus, select:focus, textarea:focus {
   border-color: var(--solar-amber);
-  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+  box-shadow: var(--shadow-glow);
   background-color: var(--bg-surface);
 }
 
 label {
   display: block;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-secondary);
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.35rem;
   letter-spacing: 0.01em;
 }
 
-/* Buttons */
+/* Modern Minimal Buttons (Modest Corner Radii, Clean Borders) */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
   font-family: var(--font-heading);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  padding: 0.6rem 1.35rem;
-  border-radius: var(--radius-pill);
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--radius-sm);
   border: 1px solid transparent;
   cursor: pointer;
   text-decoration: none;
   transition: all var(--transition-fast);
   white-space: nowrap;
+  letter-spacing: -0.01em;
 }
 
 .btn:active {
-  transform: scale(0.98);
+  transform: translateY(1px);
 }
 
 .btn-primary {
-  background: var(--gradient-sunrise);
+  background: var(--solar-amber);
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-xs);
 }
 
 .btn-primary:hover {
-  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45);
-  transform: translateY(-1px);
+  background: var(--solar-amber-hover);
   color: #ffffff;
+  box-shadow: var(--shadow-sm);
 }
 
 .btn-secondary {
-  background: var(--bg-surface-subtle);
+  background: var(--bg-surface);
   color: var(--text-main);
   border-color: var(--border-subtle);
+  box-shadow: var(--shadow-xs);
 }
 
 .btn-secondary:hover {
-  background: var(--border-subtle);
+  background: var(--bg-surface-subtle);
+  border-color: var(--border-hover);
   color: var(--text-main);
 }
 
 .btn-danger {
   background: var(--solar-rose-light);
   color: var(--solar-rose);
-  border-color: rgba(244, 63, 94, 0.2);
+  border-color: var(--solar-rose-border);
 }
 
 .btn-danger:hover {
@@ -143,15 +157,16 @@ label {
 }
 
 .btn-sm {
-  padding: 0.35rem 0.85rem;
+  padding: 0.35rem 0.75rem;
   font-size: 0.8rem;
+  border-radius: var(--radius-sm);
 }
 
 .btn-icon {
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   padding: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -162,6 +177,7 @@ label {
 .text-coral { color: var(--solar-coral); }
 .text-sky { color: var(--solar-sky); }
 .text-emerald { color: var(--solar-emerald); }
+.text-sage { color: var(--solar-sage); }
 .text-muted { color: var(--text-muted); }
 .font-heading { font-family: var(--font-heading); }
 
@@ -181,12 +197,12 @@ label {
 .gap-2 { gap: 1rem; }
 .gap-3 { gap: 1.5rem; }
 
-/* Micro-animations */
+/* Micro-animations (Restrained & Calm) */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .fade-in {
-  animation: fadeIn 350ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeIn 220ms ease-out forwards;
 }

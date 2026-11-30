@@ -15,4 +15,5 @@ public interface AlertDao {
     boolean markAsRead(Long alertId, Long userId);
     boolean markAllAsRead(Long userId);
     List<Alert> findAllRecent(int limit);
+    List<Alert> findByDeviceId(Long deviceId);
 }

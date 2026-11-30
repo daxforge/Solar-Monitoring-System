@@ -77,4 +77,23 @@ public final class ValidationUtil {
             throw new ValidationException(fieldName + " must be between 0% and 100%.");
         }
     }
+
+    /**
+     * Validates tariff electricity rate ($/kWh).
+     */
+    public static void validateTariffRate(Double rate) {
+        if (rate == null || rate < 0.0001 || rate > 10.0) {
+            throw new ValidationException("Tariff rate must be between $0.0001 and $10.00 per kWh.");
+        }
+    }
+
+    /**
+     * Validates maintenance ticket code format.
+     */
+    public static void validateTicketCode(String code) {
+        requireNonBlank(code, "Ticket Code");
+        if (code.trim().length() < 3 || code.trim().length() > 50) {
+            throw new ValidationException("Ticket Code must be between 3 and 50 characters.");
+        }
+    }
 }

@@ -203,37 +203,37 @@ function initCanvasParticles() {
     });
 
     const particles = [];
-    const count = 35;
+    const count = 20;
 
     for (let i = 0; i < count; i++) {
         particles.push({
             x: Math.random() * width,
             y: Math.random() * height,
-            radius: Math.random() * 2.2 + 0.8,
-            speedY: -(Math.random() * 0.4 + 0.15),
-            speedX: (Math.random() - 0.5) * 0.3,
-            opacity: Math.random() * 0.5 + 0.2,
-            amber: Math.random() > 0.4
+            radius: Math.random() * 1.8 + 0.6,
+            speedY: -(Math.random() * 0.2 + 0.06),
+            speedX: (Math.random() - 0.5) * 0.15,
+            opacity: Math.random() * 0.35 + 0.1,
+            amber: Math.random() > 0.3
         });
     }
 
     function render() {
         ctx.clearRect(0, 0, width, height);
 
-        // Soft sun beam radial glow
-        const grad = ctx.createRadialGradient(width * 0.8, height * 0.1, 10, width * 0.8, height * 0.1, width * 0.6);
+        // Soft solar radial ambient light
+        const grad = ctx.createRadialGradient(width * 0.85, height * 0.15, 10, width * 0.85, height * 0.15, width * 0.5);
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        grad.addColorStop(0, isDark ? 'rgba(245, 158, 11, 0.12)' : 'rgba(245, 158, 11, 0.18)');
-        grad.addColorStop(0.5, isDark ? 'rgba(251, 113, 133, 0.04)' : 'rgba(251, 113, 133, 0.08)');
+        grad.addColorStop(0, isDark ? 'rgba(217, 119, 6, 0.08)' : 'rgba(217, 119, 6, 0.07)');
+        grad.addColorStop(0.6, isDark ? 'rgba(180, 83, 9, 0.02)' : 'rgba(180, 83, 9, 0.03)');
         grad.addColorStop(1, 'transparent');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, width, height);
 
-        // Photons
+        // Subtly drifting solar photons
         for (let p of particles) {
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-            ctx.fillStyle = p.amber ? `rgba(245, 158, 11, ${p.opacity})` : `rgba(251, 113, 133, ${p.opacity})`;
+            ctx.fillStyle = p.amber ? `rgba(217, 119, 6, ${p.opacity})` : `rgba(59, 122, 109, ${p.opacity * 0.8})`;
             ctx.fill();
 
             p.y += p.speedY;

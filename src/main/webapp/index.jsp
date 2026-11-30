@@ -7,6 +7,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Helios | Intelligent Solar Energy Monitoring System</title>
     
+    <!-- Typography Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/theme.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/base.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/components.css">
@@ -14,31 +19,31 @@
     <style>
         .landing-hero {
             position: relative;
-            min-height: 85vh;
+            min-height: 80vh;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 4rem 2rem;
-            background: var(--gradient-sun-glow), var(--bg-app);
+            padding: 4rem 1.5rem;
+            background: var(--bg-app);
             overflow: hidden;
         }
 
         .hero-content {
             position: relative;
             z-index: 10;
-            max-width: 840px;
+            max-width: 820px;
         }
 
         .hero-badge {
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            padding: 0.4rem 1rem;
-            border-radius: var(--radius-pill);
+            padding: 0.35rem 0.85rem;
+            border-radius: var(--radius-sm);
             background: var(--bg-surface);
             border: 1px solid var(--border-subtle);
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-weight: 600;
             color: var(--solar-amber);
             margin-bottom: 1.5rem;
@@ -46,38 +51,38 @@
         }
 
         .hero-title {
-            font-size: 3.5rem;
-            font-weight: 700;
+            font-size: 3.25rem;
+            font-weight: 800;
             line-height: 1.15;
             margin-bottom: 1.25rem;
             letter-spacing: -0.03em;
+            color: var(--text-main);
         }
 
         .hero-title span {
-            background: var(--gradient-sunrise);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--solar-amber);
         }
 
         .hero-description {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             color: var(--text-secondary);
-            margin-bottom: 2.25rem;
-            max-width: 680px;
+            margin-bottom: 2rem;
+            max-width: 640px;
             margin-left: auto;
             margin-right: auto;
+            line-height: 1.6;
         }
 
         .hero-cta-group {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 1rem;
+            gap: 0.875rem;
             flex-wrap: wrap;
         }
 
         .features-section {
-            padding: 5rem 2rem;
+            padding: 4.5rem 1.5rem;
             max-width: 1200px;
             margin: 0 auto;
         }
@@ -85,29 +90,28 @@
         .feature-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            margin-top: 3rem;
+            gap: 1.5rem;
+            margin-top: 2.5rem;
         }
 
         .feature-card {
             background: var(--bg-surface);
             border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-            padding: 2rem;
+            border-radius: var(--radius-md);
+            padding: 1.75rem;
             box-shadow: var(--shadow-sm);
-            transition: all var(--transition-smooth);
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
         }
 
         .feature-card:hover {
-            transform: translateY(-4px);
             box-shadow: var(--shadow-md);
-            border-color: var(--solar-amber);
+            border-color: var(--border-hover);
         }
 
         .feature-icon-box {
-            width: 48px;
-            height: 48px;
-            border-radius: var(--radius-md);
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-sm);
             background: var(--bg-surface-subtle);
             display: flex;
             align-items: center;
@@ -117,7 +121,7 @@
         }
 
         @media (max-width: 768px) {
-            .hero-title { font-size: 2.3rem; }
+            .hero-title { font-size: 2.15rem; }
             .feature-grid { grid-template-columns: 1fr; }
         }
     </style>

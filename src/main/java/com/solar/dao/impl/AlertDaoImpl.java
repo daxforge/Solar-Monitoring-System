@@ -171,6 +171,30 @@ public class AlertDaoImpl implements AlertDao {
         return list;
     }
 
+    @Override
+    public List<Alert> findByDeviceId(Long deviceId) {
+        List<Alert> list = new ArrayList<>();
+        String sql = "SELECT a.id, a.user_id, a.device_id, a.severity, a.message, a.is_read, a.created_at, " +
+                     "d.device_code, d.name AS device_name, u.name AS user_name " +
+                     "FROM alerts a " +
+                     "LEFT JOIN devices d ON a.device_id = d.id " +
+                     "LEFT JOIN users u ON a.user_id = u.id " +
+                     "WHERE a.device_id = ? ORDER BY a.created_at DESC";
+        try (Connection conn = dbConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setLong(1, deviceId);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    list.add(mapResultSetToAlert(rs));
+                }
+            }
+        } catch (SQLException e) {
+            logger.error("Error finding alerts for device: {}", deviceId, e);
+            throw new DataAccessException("Failed to query alerts for device", e);
+        }
+        return list;
+    }
+
     private Alert mapResultSetToAlert(ResultSet rs) throws SQLException {
         Alert a = new Alert();
         a.setId(rs.getLong("id"));

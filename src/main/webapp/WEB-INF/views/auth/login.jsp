@@ -7,6 +7,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign In | Helios Solar Energy OS</title>
     
+    <!-- Typography Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/theme.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/base.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/components.css">
@@ -17,7 +22,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 2rem;
+            padding: 1.5rem;
             position: relative;
             background: var(--bg-app);
             overflow: hidden;
@@ -26,34 +31,39 @@
         .login-card {
             position: relative;
             z-index: 10;
-            max-width: 440px;
+            max-width: 420px;
             width: 100%;
             background: var(--bg-surface);
             border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-            padding: 2.5rem;
+            border-radius: var(--radius-md);
+            padding: 2.25rem;
             box-shadow: var(--shadow-lg);
-            backdrop-filter: blur(16px);
         }
 
         .login-brand {
             display: flex;
             align-items: center;
             gap: 0.75rem;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.25rem;
         }
 
         .login-brand .brand-icon {
-            width: 44px;
-            height: 44px;
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            background: var(--solar-amber);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
         }
 
         .demo-credentials-box {
             background-color: var(--bg-surface-subtle);
-            border: 1px dashed var(--border-subtle);
-            border-radius: var(--radius-md);
-            padding: 1rem;
-            margin-top: 1.5rem;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            padding: 0.875rem 1rem;
+            margin-top: 1.25rem;
             font-size: 0.8rem;
         }
 
@@ -61,6 +71,7 @@
             display: flex;
             gap: 0.5rem;
             margin-top: 0.5rem;
+            flex-wrap: wrap;
         }
     </style>
 </head>

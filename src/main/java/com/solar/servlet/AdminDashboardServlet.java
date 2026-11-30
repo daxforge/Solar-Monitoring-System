@@ -29,6 +29,8 @@ public class AdminDashboardServlet extends HttpServlet {
     private EnergyService energyService;
     private AlertService alertService;
     private SettingsService settingsService;
+    private MaintenanceService maintenanceService;
+    private TariffService tariffService;
 
     @Override
     public void init() {
@@ -37,6 +39,8 @@ public class AdminDashboardServlet extends HttpServlet {
         this.energyService = new EnergyService();
         this.alertService = new AlertService();
         this.settingsService = new SettingsService();
+        this.maintenanceService = new MaintenanceService();
+        this.tariffService = new TariffService();
     }
 
     @Override
@@ -45,6 +49,7 @@ public class AdminDashboardServlet extends HttpServlet {
         long activeUsers = userService.getActiveUserCount();
         long activeDevices = deviceService.getActiveDeviceCount();
         long totalDevices = deviceService.getTotalDeviceCount();
+        int openTickets = maintenanceService.getOpenTicketCount();
         Map<String, Object> summary = energyService.getSystemDashboardMetrics();
 
         // 2. Data Lists
@@ -52,6 +57,7 @@ public class AdminDashboardServlet extends HttpServlet {
         List<User> users = userService.getAllUsers();
         List<Alert> recentAlerts = alertService.getRecentGlobalAlerts(8);
         Map<String, String> settings = settingsService.getAllSettings();
+        com.solar.model.TariffPeriod activeTariff = tariffService.getCurrentActiveTariff();
 
         // 3. Hourly Aggregations for Chart.js
         LocalDateTime startOfToday = LocalDate.now().atStartOfDay();
@@ -61,6 +67,8 @@ public class AdminDashboardServlet extends HttpServlet {
         req.setAttribute("activeUsers", activeUsers);
         req.setAttribute("activeDevices", activeDevices);
         req.setAttribute("totalDevices", totalDevices);
+        req.setAttribute("openTickets", openTickets);
+        req.setAttribute("activeTariff", activeTariff);
         req.setAttribute("systemSummary", summary);
         req.setAttribute("devices", devices);
         req.setAttribute("users", users);

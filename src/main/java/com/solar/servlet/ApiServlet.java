@@ -29,11 +29,15 @@ public class ApiServlet extends HttpServlet {
 
     private EnergyService energyService;
     private AlertService alertService;
+    private com.solar.service.TariffService tariffService;
+    private com.solar.service.PlannerService plannerService;
 
     @Override
     public void init() {
         this.energyService = new EnergyService();
         this.alertService = new AlertService();
+        this.tariffService = new com.solar.service.TariffService();
+        this.plannerService = new com.solar.service.PlannerService();
     }
 
     @Override
@@ -88,6 +92,8 @@ public class ApiServlet extends HttpServlet {
         }
 
         int unreadAlerts = (currentUser != null) ? alertService.getUnreadCount(currentUser.getId()) : 0;
+        int activeRecommendations = (currentUser != null) ? plannerService.getUnreadRecommendationCount(currentUser.getId()) : 0;
+        com.solar.model.TariffPeriod activeTariff = tariffService.getCurrentActiveTariff();
 
         Map<String, Object> responseData = new HashMap<>();
         responseData.put("status", "success");
@@ -95,6 +101,14 @@ public class ApiServlet extends HttpServlet {
         responseData.put("summary", summary);
         responseData.put("hourly", hourlyData);
         responseData.put("unreadAlerts", unreadAlerts);
+        responseData.put("activeRecommendations", activeRecommendations);
+
+        Map<String, Object> tariffMap = new HashMap<>();
+        tariffMap.put("name", activeTariff.getName());
+        tariffMap.put("category", activeTariff.getCategory().name());
+        tariffMap.put("categoryLabel", activeTariff.getCategory().getDisplayName());
+        tariffMap.put("rate", activeTariff.getRatePerKwh());
+        responseData.put("currentTariff", tariffMap);
         if (batteryStatus != null) {
             Map<String, Object> battMap = new HashMap<>();
             battMap.put("chargePercent", batteryStatus.getChargePercent());

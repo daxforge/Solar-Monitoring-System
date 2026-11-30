@@ -112,7 +112,11 @@ public final class DBConnection {
     }
 
     /**
-     * Loads database configuration properties from classpath.
+     * Loads database configuration properties with prioritized resolution:
+     * 1. System Environment Variables (DB_URL, DB_USERNAME, DB_PASSWORD, DB_DRIVER)
+     * 2. Local .env file (untracked in version control)
+     * 3. System Properties (db.url, etc.)
+     * 4. db.properties on classpath
      */
     private Properties loadProperties() {
         Properties props = new Properties();
@@ -121,8 +125,47 @@ public final class DBConnection {
                 props.load(in);
             }
         } catch (Exception e) {
-            logger.warn("Could not read db.properties, using built-in defaults: {}", e.getMessage());
+            logger.warn("Could not read db.properties: {}", e.getMessage());
         }
+
+        // Check for local .env file in project root
+        java.io.File dotEnv = new java.io.File(".env");
+        if (dotEnv.exists() && dotEnv.isFile()) {
+            try (BufferedReader br = new BufferedReader(new java.io.FileReader(dotEnv, StandardCharsets.UTF_8))) {
+                String line;
+                while ((line = br.readLine()) != null) {
+                    line = line.trim();
+                    if (line.isEmpty() || line.startsWith("#") || !line.contains("=")) {
+                        continue;
+                    }
+                    int eqIdx = line.indexOf('=');
+                    String key = line.substring(0, eqIdx).trim();
+                    String val = line.substring(eqIdx + 1).trim();
+                    if (val.startsWith("\"") && val.endsWith("\"") && val.length() >= 2) {
+                        val = val.substring(1, val.length() - 1);
+                    }
+                    if ("DB_URL".equalsIgnoreCase(key)) props.setProperty("db.url", val);
+                    if ("DB_USERNAME".equalsIgnoreCase(key)) props.setProperty("db.username", val);
+                    if ("DB_PASSWORD".equalsIgnoreCase(key)) props.setProperty("db.password", val);
+                    if ("DB_DRIVER".equalsIgnoreCase(key)) props.setProperty("db.driver", val);
+                }
+            } catch (Exception envEx) {
+                logger.warn("Failed reading .env file: {}", envEx.getMessage());
+            }
+        }
+
+        // Override with explicit OS Environment Variables if present
+        if (System.getenv("DB_URL") != null) props.setProperty("db.url", System.getenv("DB_URL"));
+        if (System.getenv("DB_USERNAME") != null) props.setProperty("db.username", System.getenv("DB_USERNAME"));
+        if (System.getenv("DB_PASSWORD") != null) props.setProperty("db.password", System.getenv("DB_PASSWORD"));
+        if (System.getenv("DB_DRIVER") != null) props.setProperty("db.driver", System.getenv("DB_DRIVER"));
+
+        // Override with explicit JVM System Properties if present
+        if (System.getProperty("db.url") != null) props.setProperty("db.url", System.getProperty("db.url"));
+        if (System.getProperty("db.username") != null) props.setProperty("db.username", System.getProperty("db.username"));
+        if (System.getProperty("db.password") != null) props.setProperty("db.password", System.getProperty("db.password"));
+        if (System.getProperty("db.driver") != null) props.setProperty("db.driver", System.getProperty("db.driver"));
+
         return props;
     }
 
@@ -135,19 +178,22 @@ public final class DBConnection {
             try (ResultSet rs = stmt.executeQuery("SELECT count(*) FROM users")) {
                 if (rs.next()) {
                     tablesExist = true;
-                    int userCount = rs.getInt(1);
-                    if (userCount == 0) {
-                        logger.info("Users table is empty. Executing seed script...");
-                        executeSqlResource(conn, "database/seed.sql", isFallback);
-                    }
                 }
             } catch (SQLException checkEx) {
-                // Table doesn't exist yet
                 tablesExist = false;
             }
 
-            if (!tablesExist) {
-                logger.info("Bootstrapping schema.sql...");
+            boolean tariffsExist = false;
+            try (ResultSet rs = stmt.executeQuery("SELECT count(*) FROM tariff_periods")) {
+                if (rs.next()) {
+                    tariffsExist = true;
+                }
+            } catch (SQLException ignored) {
+                tariffsExist = false;
+            }
+
+            if (!tablesExist || !tariffsExist) {
+                logger.info("Bootstrapping schema.sql (tablesExist={}, tariffsExist={})...", tablesExist, tariffsExist);
                 executeSqlResource(conn, "database/schema.sql", isFallback);
                 logger.info("Bootstrapping seed.sql...");
                 executeSqlResource(conn, "database/seed.sql", isFallback);

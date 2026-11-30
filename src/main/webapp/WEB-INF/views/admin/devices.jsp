@@ -63,6 +63,10 @@
                                     </td>
                                     <td>
                                         <div class="actions-cell" style="justify-content: flex-end;">
+                                            <a href="${pageContext.request.contextPath}/admin/devices/detail?id=${d.id}" class="btn btn-secondary btn-sm" style="color:var(--solar-sky);">
+                                                Diagnostics
+                                            </a>
+
                                             <button type="button" class="btn btn-secondary btn-sm"
                                                     onclick="openEditDeviceModal('${d.id}', '<c:out value="${d.deviceCode}"/>', '<c:out value="${d.name}"/>', '${d.type}', '<c:out value="${d.location}"/>', '${d.status}', '${d.capacityKw}', '${d.ownerId}', '${d.installedOn}')">
                                                 Edit

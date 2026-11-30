@@ -35,7 +35,12 @@ public final class Constants {
     public static final String URL_LOGIN = "/login";
     public static final String URL_LOGOUT = "/logout";
     public static final String URL_ADMIN_DASHBOARD = "/admin/dashboard";
+    public static final String URL_ADMIN_TARIFFS = "/admin/tariffs";
+    public static final String URL_ADMIN_MAINTENANCE = "/admin/maintenance";
+    public static final String URL_ADMIN_DEVICE_DETAIL = "/admin/devices/detail";
     public static final String URL_HOMEOWNER_DASHBOARD = "/homeowner/dashboard";
+    public static final String URL_RECOMMENDATIONS = "/homeowner/recommendations";
+    public static final String URL_SUSTAINABILITY = "/homeowner/savings";
     public static final String URL_PROFILE = "/profile";
     public static final String URL_ALERTS = "/alerts";
     public static final String URL_API_TELEMETRY = "/api/telemetry";

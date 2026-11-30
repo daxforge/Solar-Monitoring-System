@@ -20,6 +20,12 @@ logs/
 ehthumbs.db
 Thumbs.db
 
+# Environment & Credentials Configuration (Never track in source control)
+.env
+.env.local
+.env.*.local
+*.env
+
 # IDE and Editor files
 .idea/
 *.iml
