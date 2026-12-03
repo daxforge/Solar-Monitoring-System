@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initTableSearch();
     initCountUp();
     initCanvasParticles();
+    initLandingNav();
 });
 
 /* ==========================================================================
@@ -32,11 +33,17 @@ function initTheme() {
 }
 
 function applyTheme(theme) {
-    if (theme === 'dark') {
+    const isDark = theme === 'dark';
+    if (isDark) {
         document.documentElement.setAttribute('data-theme', 'dark');
     } else {
         document.documentElement.removeAttribute('data-theme');
     }
+
+    document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    });
+
     // Dispatch custom event so Chart.js can update color palette
     window.dispatchEvent(new CustomEvent('solarThemeChanged', { detail: { theme } }));
 }
@@ -130,17 +137,23 @@ function initTableSearch() {
    5. KPI Metric Count-Up Animation
    ========================================================================== */
 function initCountUp() {
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const numbers = document.querySelectorAll('.count-up');
     numbers.forEach(el => {
         const target = parseFloat(el.getAttribute('data-target') || el.textContent);
         if (isNaN(target)) return;
+        const isDecimal = target % 1 !== 0;
+
+        if (prefersReducedMotion) {
+            el.textContent = isDecimal ? target.toFixed(1) : Math.round(target);
+            return;
+        }
 
         const duration = 900;
         const steps = 40;
         const stepTime = duration / steps;
         let current = 0;
         const increment = target / steps;
-        const isDecimal = target % 1 !== 0;
 
         const timer = setInterval(() => {
             current += increment;
@@ -193,47 +206,58 @@ function initCanvasParticles() {
     if (!canvas) return;
 
     const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     let width = canvas.width = canvas.parentElement.offsetWidth;
     let height = canvas.height = canvas.parentElement.offsetHeight;
-
-    window.addEventListener('resize', () => {
-        if (!canvas.parentElement) return;
-        width = canvas.width = canvas.parentElement.offsetWidth;
-        height = canvas.height = canvas.parentElement.offsetHeight;
-    });
+    let rafId = null;
 
     const particles = [];
-    const count = 20;
+    const count = 16;
 
     for (let i = 0; i < count; i++) {
         particles.push({
             x: Math.random() * width,
             y: Math.random() * height,
-            radius: Math.random() * 1.8 + 0.6,
-            speedY: -(Math.random() * 0.2 + 0.06),
-            speedX: (Math.random() - 0.5) * 0.15,
-            opacity: Math.random() * 0.35 + 0.1,
-            amber: Math.random() > 0.3
+            radius: Math.random() * 1.6 + 0.6,
+            speedY: -(Math.random() * 0.16 + 0.05),
+            speedX: (Math.random() - 0.5) * 0.12,
+            opacity: Math.random() * 0.25 + 0.08,
+            amber: Math.random() > 0.35
         });
     }
 
-    function render() {
-        ctx.clearRect(0, 0, width, height);
-
-        // Soft solar radial ambient light
-        const grad = ctx.createRadialGradient(width * 0.85, height * 0.15, 10, width * 0.85, height * 0.15, width * 0.5);
+    function drawAmbientGlow() {
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        grad.addColorStop(0, isDark ? 'rgba(217, 119, 6, 0.08)' : 'rgba(217, 119, 6, 0.07)');
-        grad.addColorStop(0.6, isDark ? 'rgba(180, 83, 9, 0.02)' : 'rgba(180, 83, 9, 0.03)');
+        const grad = ctx.createRadialGradient(width * 0.82, height * 0.18, 10, width * 0.82, height * 0.18, width * 0.52);
+        grad.addColorStop(0, isDark ? 'rgba(245, 158, 11, 0.08)' : 'rgba(217, 119, 6, 0.07)');
+        grad.addColorStop(0.55, isDark ? 'rgba(96, 165, 250, 0.04)' : 'rgba(37, 99, 235, 0.04)');
         grad.addColorStop(1, 'transparent');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, width, height);
+    }
+
+    function drawStaticFrame() {
+        ctx.clearRect(0, 0, width, height);
+        drawAmbientGlow();
+    }
+
+    function render() {
+        if (motionQuery && motionQuery.matches) {
+            drawStaticFrame();
+            rafId = null;
+            return;
+        }
+
+        ctx.clearRect(0, 0, width, height);
+        drawAmbientGlow();
 
         // Subtly drifting solar photons
         for (let p of particles) {
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-            ctx.fillStyle = p.amber ? `rgba(217, 119, 6, ${p.opacity})` : `rgba(59, 122, 109, ${p.opacity * 0.8})`;
+            ctx.fillStyle = p.amber ? `rgba(217, 119, 6, ${p.opacity})` : `rgba(37, 99, 235, ${p.opacity * 0.8})`;
             ctx.fill();
 
             p.y += p.speedY;
@@ -247,7 +271,77 @@ function initCanvasParticles() {
             if (p.x > width + 10) p.x = -10;
         }
 
-        requestAnimationFrame(render);
+        rafId = requestAnimationFrame(render);
     }
-    render();
+
+    window.addEventListener('resize', () => {
+        if (!canvas.parentElement) return;
+        width = canvas.width = canvas.parentElement.offsetWidth;
+        height = canvas.height = canvas.parentElement.offsetHeight;
+        if (motionQuery && motionQuery.matches) {
+            drawStaticFrame();
+        }
+    });
+
+    window.addEventListener('solarThemeChanged', () => {
+        if (motionQuery && motionQuery.matches) {
+            drawStaticFrame();
+        }
+    });
+
+    if (motionQuery) {
+        motionQuery.addEventListener('change', () => {
+            if (motionQuery.matches) {
+                if (rafId) cancelAnimationFrame(rafId);
+                rafId = null;
+                drawStaticFrame();
+            } else if (!rafId) {
+                render();
+            }
+        });
+    }
+
+    if (motionQuery && motionQuery.matches) {
+        drawStaticFrame();
+    } else {
+        render();
+    }
+}
+
+/* ==========================================================================
+   8. Accessible Landing Page Mobile Navigation
+   ========================================================================== */
+function initLandingNav() {
+    const toggleBtn = document.getElementById('mobileMenuBtn');
+    const mobileNav = document.getElementById('mobileNavPanel');
+    if (!toggleBtn || !mobileNav) return;
+
+    function setMenuOpen(isOpen) {
+        toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        toggleBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+        mobileNav.hidden = !isOpen;
+        mobileNav.classList.toggle('is-open', isOpen);
+    }
+
+    toggleBtn.addEventListener('click', () => {
+        const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+        setMenuOpen(!isOpen);
+    });
+
+    mobileNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+            setMenuOpen(false);
+            toggleBtn.focus();
+        }
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 900 && toggleBtn.getAttribute('aria-expanded') === 'true') {
+            setMenuOpen(false);
+        }
+    });
 }
