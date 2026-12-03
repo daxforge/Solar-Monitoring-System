@@ -51,11 +51,31 @@
   --border-subtle: #e6e3da;        /* Clean minimal 1px border */
   --border-hover: #d2cdbe;         /* Interactive border hover */
 
-  /* Deep Charcoal Typography Hierarchy */
-  --text-main: #181a1e;            /* Deep charcoal */
-  --text-secondary: #494f5c;       /* Balanced slate-charcoal */
-  --text-muted: #767d8d;           /* Legible secondary muted */
+  /* Deep Navy & Charcoal Typography Hierarchy */
+  --text-main: #0f172a;            /* Deep navy primary ink */
+  --text-navy: #0f172a;
+  --text-secondary: #475569;       /* Balanced slate-navy */
+  --text-muted: #64748b;           /* Accessible secondary muted (4.8:1+ on white) */
   --text-on-accent: #ffffff;
+
+  /* Solar Orange & Electric Blue Accents */
+  --solar-orange: #ea580c;
+  --electric-blue: #2563eb;
+  --electric-blue-hover: #1d4ed8;
+  --electric-blue-light: rgba(37, 99, 235, 0.08);
+  --electric-blue-border: rgba(37, 99, 235, 0.22);
+
+  /* 8px Spacing Scale & Layout Container */
+  --space-1: 0.5rem;   /* 8px */
+  --space-2: 1rem;     /* 16px */
+  --space-3: 1.5rem;   /* 24px */
+  --space-4: 2rem;     /* 32px */
+  --space-5: 2.5rem;   /* 40px */
+  --space-6: 3rem;     /* 48px */
+  --space-8: 4rem;     /* 64px */
+  --space-10: 5rem;    /* 80px */
+  --space-12: 6rem;    /* 96px */
+  --container-max: 1200px;
 
   /* Sidebar & Header */
   --sidebar-bg: #f5f3ec;
@@ -69,11 +89,13 @@
   --shadow-lg: 0 12px 24px -4px rgba(24, 26, 30, 0.08), 0 4px 8px -2px rgba(24, 26, 30, 0.03);
   --shadow-glow: 0 0 0 3px rgba(217, 119, 6, 0.2);
 
-  /* Clean Modest Radii (Avoids excessive pill-shapes) */
+  /* Clean Modest Radii (14-18px SaaS Cards & Containers) */
   --radius-xs: 4px;
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-2xl: 18px;
   --radius-pill: 9999px;
 
   /* Performance Transitions */
@@ -94,9 +116,16 @@
 
   /* High-Contrast Dark Typography */
   --text-main: #f4f4f6;            /* Crisp off-white */
+  --text-navy: #f4f6fb;
   --text-secondary: #c3c7d1;       /* Readable light slate */
-  --text-muted: #848b9b;
+  --text-muted: #94a3b8;
   --text-on-accent: #0f1115;
+
+  --solar-orange: #fb923c;
+  --electric-blue: #60a5fa;
+  --electric-blue-hover: #93c5fd;
+  --electric-blue-light: rgba(96, 165, 250, 0.14);
+  --electric-blue-border: rgba(96, 165, 250, 0.3);
 
   /* Dark Theme Accent Adjustments */
   --solar-amber: #f59e0b;          /* Luminous warm amber */
@@ -137,6 +166,4 @@
   --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.6);
   --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.7);
   --shadow-glow: 0 0 0 3px rgba(245, 158, 11, 0.25);
-}
-  --shadow-glow: 0 0 28px rgba(245, 158, 11, 0.35);
 }
