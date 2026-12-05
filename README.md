@@ -11,6 +11,22 @@ An enterprise-grade Clean Energy Monitoring, Governance, and Optimization Web Pl
 
 **Helios** empowers residential homeowners to monitor photovoltaic (PV) generation, household consumption, battery storage, and dynamic Time-of-Use (TOU) tariffs with automated rule-based decision support. Simultaneously, administrators can govern tariff periods, inspect device health metrics, and orchestrate maintenance service tickets.
 
+## 📑 Table of Contents
+
+- [Key Features](#-key-features)
+- [System Architecture](#-system-architecture)
+- [Entity-Relationship Diagram](#️-entity-relationship-er-diagram)
+- [Technology Stack](#-technology-stack)
+- [Getting Started](#-getting-started)
+  - [Prerequisites](#1-prerequisites)
+  - [Environment Variables & Credentials Setup](#2-environment-variables--credentials-setup)
+  - [Build & Run Application](#3-build--run-application)
+  - [Running the Test Suite](#4-running-the-test-suite)
+- [Demo Credentials](#-demo-credentials)
+- [Team Member Contributions](#-team-member-contributions)
+- [Review 2 Evidence Matrix](#-review-2-evidence-matrix)
+- [License](#-license)
+
 ---
 
 ## ⚡ Key Features
